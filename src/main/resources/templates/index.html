@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Parking Lot Management</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ece9e6, #ffffff);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            width: 500px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+        form {
+            margin-bottom: 25px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 6px rgba(52, 152, 219, 0.4);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            background: #3498db;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>🚗 Parking Lot Management</h2>
+
+    <form action="/park-web" method="post">
+        <label for="plate">Plate Number:</label>
+        <input id="plate" name="plate" placeholder="Enter vehicle plate number" required />
+
+        <label for="type">Vehicle Type:</label>
+        <select id="type" name="type">
+            <option>CAR</option>
+            <option>BIKE</option>
+        </select>
+
+        <button type="submit">Park Vehicle</button>
+    </form>
+
+    <form action="/exit-web" method="post">
+        <label for="exitPlate">Plate Number:</label>
+        <input id="exitPlate" name="plate" placeholder="Enter vehicle plate number" required />
+        <button type="submit" style="background:#e74c3c;">Exit Vehicle</button>
+    </form>
+</div>
+</body>
+</html>

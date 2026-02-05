@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Parking Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffffff, #e0eafc);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+        .container {
+            width: 450px;
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .message-line {
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .key {
+            color: #2c3e50; 
+        }
+        .value {
+            color: #16a085; 
+        }
+        .plain {
+            color: #16a085; 
+        }
+        a {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+        a:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>✅ Parking Result</h2>
+    
+    
+    <div th:if="${message}">
+        <div th:each="part : ${#strings.arraySplit(message, '\\|')}">
+            
+            <p class="message-line" th:if="${#strings.contains(part, ':')}">
+                <span class="key" th:text="${#strings.substringBefore(part, ':')} + ':'"></span>
+                <span class="value" th:text="${#strings.substringAfter(part, ':')}"></span>
+            </p>
+            
+            <p class="message-line plain" th:if="${!#strings.contains(part, ':')}" th:text="${part}"></p>
+        </div>
+    </div>
+
+    <a href="/">Go Back</a>
+</div>
+</body>
+</html>
